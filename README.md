@@ -18,5 +18,5 @@ Tecnologias utilizadas:
 * Frontend: Vue.js y Tailwind.css
 * SQL: MySQL (XAMPP)
 
-  *Docuemntacion Obtenida:*
+  *Documentacion Obtenida:*
 # [Examen arquitectura de software.pdf](https://github.com/user-attachments/files/23382700/examen.arquitectura.de.software.pdf)
