@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services\Usuarios\Repositories;
+namespace App\Repositories;
 
 use App\Interfaces\UsuarioInterface;
-use App\Models\Services\Cursos\Models\Curso;
-use App\Models\Services\Usuarios\Models\Usuario;
+use App\Models\Curso;
+use App\Models\Usuario;
 
 class UsuarioRepository implements UsuarioInterface
 {
@@ -25,7 +25,7 @@ class UsuarioRepository implements UsuarioInterface
 
     public function ObtenerInstructor($id)
     {
-        return Usuario::where('id', $id)->where('Rol', 'Instructor')->firstOrFail();
+        return Usuario::where('id', $id)->where('Rol', 'Profesor')->firstOrFail();
     }
 
     public function ObtenerEmail($email)

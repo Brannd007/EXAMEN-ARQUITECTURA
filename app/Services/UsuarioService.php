@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Usuarios\Services;
+namespace App\Services;
 
 use App\Interfaces\UsuarioInterface;
 use Illuminate\Support\Facades\Hash;

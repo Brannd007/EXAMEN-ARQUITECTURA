@@ -3,14 +3,14 @@ import { ref } from 'vue'
 import { Link, router, useForm } from '@inertiajs/vue3'
 
 const showPassword = ref(false)
-const showConfirmPassword = ref(false)
 
 const form = useForm({
   Nombre: '',
   Email: '',
   Password: '',
-  Password_confirmation: '',
   Rol: 'Alumno',
+  Estado: '',
+  Fecha_registro: '',
 })
 
 const registerUser = () => {
@@ -18,7 +18,7 @@ const registerUser = () => {
     preserveScroll: true,
     onSuccess: () => {
       alert('Registro exitoso. Inicia sesión.')
-      router.visit('/login')
+    //   router.visit('/login')
     },
     onError: (errors) => {
       const msgs = Object.values(errors).flat().join(', ')
@@ -99,7 +99,7 @@ const registerUser = () => {
           <p v-if="form.errors.Password" class="mt-1 text-sm text-red-400">{{ form.errors.Password }}</p>
         </div>
 
-        <div>
+        <!-- <div>
           <label for="password_confirmation" class="text-center block text-sm font-medium text-gray-300 mb-4">Confirmar contraseña</label>
           <div class="relative">
             <input
@@ -116,21 +116,21 @@ const registerUser = () => {
               class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200"
               @click="showConfirmPassword = !showConfirmPassword"
               :aria-label="showConfirmPassword ? 'Ocultar confirmación' : 'Mostrar confirmación'">
-              <!-- eye -->
-              <svg v-if="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+               eye -->
+              <!-- <svg v-if="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                   d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z"/>
                 <circle cx="12" cy="12" r="3" />
-              </svg>
+              </svg> -->
               <!-- eye-off -->
-              <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <!-- <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                   d="M3 3l18 18M9.88 9.88A3 3 0 0112 9c4.5 0 7.5 3 9 6-.6 1.08-1.44 2.19-2.5 3.18M6.5 6.5C4.53 7.89 3.11 9.79 3 12c1.5 3 4.5 6 9 6 1.12 0 2.2-.2 3.2-.58"/>
               </svg>
             </button>
           </div>
           <p v-if="form.errors.Password_confirmation" class="mt-1 text-sm text-red-400">{{ form.errors.Password_confirmation }}</p>
-        </div>
+        </div> -->
 
         <div>
           <label for="rol" class="text-center block text-sm font-medium text-gray-300 mb-4">Desea ser?</label>
