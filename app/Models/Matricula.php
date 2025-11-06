@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Models\Services\Matriculas\Models;
+namespace App\Models;
 
-use App\Models\Services\Cursos\Models\Curso;
-use App\Models\Services\Usuarios\Models\Usuario;
+
 use Illuminate\Database\Eloquent\Model;
 
 class Matricula extends Model

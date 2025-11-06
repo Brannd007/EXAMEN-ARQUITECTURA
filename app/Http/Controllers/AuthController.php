@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\Usuarios\Services\ServicioUsuario;
-use App\Services\Usuarios\Services\UsuarioService;
+use App\Services\UsuarioService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,13 +18,15 @@ class AuthController extends Controller
 
     public function Registro(Request $request)
     {
+        // dd($request->all());
+
         $usuario = $request->validate([
             'Nombre' => 'required|string|max:255',
             'Email' => 'required|email|unique:usuarios,Email',
-            'Password' => 'required|string|min:8|confirmed',
-            'Rol' => 'nullable|in:Alumno,Instructor,Administrador',
-            // 'Estado' => 'nullable|in:Activo,Inactivo',
-            // 'Fecha_registro' => 'nullable|date',
+            'Password' => 'required|string|min:8',
+            'Rol' => 'nullable|in:Alumno,Profesor,Administrador',
+            'Estado' => 'nullable|in:Activo,Inactivo',
+            'Fecha_registro' => 'nullable|date',
         ]);
 
         $nuevousuario = $this->usuarioService->RegistrarUsuario($usuario);

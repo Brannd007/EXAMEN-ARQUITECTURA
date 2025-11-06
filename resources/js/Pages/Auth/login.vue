@@ -1,8 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Link } from '@inertiajs/vue3'
-import axios from 'axios'
-// import route from 'ziggy-js'
+import { Link, router } from '@inertiajs/vue3'
 
 const email = ref('')
 const password = ref('')
@@ -10,28 +8,35 @@ const isLoading = ref(false)
 const showPassword = ref(false) // <- estado del ojo
 
 
-const loginUser = async () => {
-  try {
-    isLoading.value = true
-    const res = await axios.post('/login', {
-      email: email.value,
-      password: password.value
-    })
-    if (res.data.token) {
-      localStorage.setItem('token', res.data.token)
-      localStorage.setItem('userData', JSON.stringify(res.data.user || {}))
-      router.visit('/home')
+const loginUser = () => {
+  isLoading.value = true
+  router.post('/login', {
+    Email: email.value,
+    Password: password.value
+  }, {
+    onSuccess: (page) => {
+      // si el backend devuelve token/user en props
+      const token = page.props?.token
+      const user = page.props?.user
+      if (token) {
+        localStorage.setItem('token', token)
+        localStorage.setItem('userData', JSON.stringify(user || {}))
+        router.visit('/home')
+      } else {
+        // si el backend redirige con sesión normal, navegar al dashboard
+        router.visit('/dashboard')
+      }
+    },
+    onError: (errors) => {
+      const msgs = errors ? Object.values(errors).flat().join(', ') : 'Credenciales inválidas.'
+      alert('Error al iniciar sesión: ' + msgs)
+    },
+    onFinish: () => {
+      isLoading.value = false
     }
-  } catch (error) {
-    console.error('Error en login:', error)
-    alert('Error al iniciar sesión. Verifica tus credenciales.')
-  } finally {
-    isLoading.value = false
-  }
+  })
 }
-
 </script>
-
 
 <template>
   <div class="min-h-screen bg-gradient-to-br from-indigo-900 via-gray-900 to-gray-800 flex items-center justify-center px-4 py-12">
@@ -90,8 +95,7 @@ const loginUser = async () => {
           </div>
         </div>
 
-        <button
-          type="submit"
+        <button type="submit"
           :disabled="isLoading"
           class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
           {{ isLoading ? 'Ingresando...' : 'Ingresar' }}
