@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http\Controllers\Services\Cursos\Controllers;
+namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Services\Cursos\Services\ServicioCurso;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -11,7 +10,7 @@ class CursoController extends Controller
 {
     protected $cursoService;
 
-    public function __construct(ServicioCurso $cursoService)
+    public function __construct( $cursoService)
     {
         $this->cursoService = $cursoService;
     }

@@ -1,3 +1,38 @@
+// ...existing code...
+<script setup>
+import { ref, onMounted, computed } from 'vue'
+import { Link, router } from '@inertiajs/vue3'
+
+const userData = ref(null)
+
+onMounted(() => {
+  const userDataString = localStorage.getItem('userData')
+  if (userDataString) {
+    try {
+      userData.value = JSON.parse(userDataString)
+    } catch (e) {
+      userData.value = null
+    }
+  }
+})
+
+const userDisplayName = computed(() => {
+  if (!userData.value) return 'Usuario'
+  return userData.value.Nombre || userData.value.nombre || userData.value.email || 'Usuario'
+})
+
+const logout = () => {
+  router.post('/logout', {}, {
+    onSuccess: () => {
+      localStorage.removeItem('token')
+      localStorage.removeItem('userData')
+      router.visit('/login')
+    }
+  })
+}
+</script>
+
+
 <template>
   <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
     <!-- Navbar mejorado -->
@@ -13,26 +48,26 @@
             </h1>
           </div>
           <div class="flex items-center space-x-2">
-            <router-link 
-              to="/catalogo" 
+            <Link
+              href="/catalogo"
               class="text-gray-300 hover:text-white hover:bg-gray-700/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               Catálogo
-            </router-link>
-            <router-link 
-              to="/mis-cursos" 
+            </Link>
+            <Link
+              href="/mis-cursos"
               class="text-gray-300 hover:text-white hover:bg-gray-700/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               Mis Cursos
-            </router-link>
-            <router-link 
-              to="/mi-perfil" 
+            </Link>
+            <Link
+              href="/mi-perfil"
               class="text-gray-300 hover:text-white hover:bg-gray-700/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               Mi Perfil
-            </router-link>
-            <button 
-              @click="logout" 
+            </Link>
+            <button
+              @click="logout"
               class="text-gray-300 hover:text-white hover:bg-red-600/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               Cerrar Sesión
@@ -51,7 +86,7 @@
           </div>
         </div>
         <h2 class="text-5xl font-bold text-white mb-4">
-          ¡Bienvenido, <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">{{ userData?.nombre || 'Usuario' }}</span>!
+          ¡Bienvenido, <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">{{ userDisplayName }}!</span>
         </h2>
         <p class="text-xl text-gray-400 max-w-2xl mx-auto">
           Continúa tu aprendizaje y explora nuevas oportunidades educativas
@@ -60,8 +95,8 @@
 
       <!-- Cards mejoradas -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <router-link 
-          to="/catalogo" 
+        <Link
+          href="/catalogo"
           class="group bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-gray-700/50 hover:border-indigo-500/50 transition-all duration-300 hover:scale-105 hover:shadow-indigo-500/20"
         >
           <div class="text-center">
@@ -78,10 +113,10 @@
               Explorar →
             </div>
           </div>
-        </router-link>
+        </Link>
 
-        <router-link 
-          to="/mis-cursos" 
+        <Link
+          href="/mis-cursos"
           class="group bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-gray-700/50 hover:border-indigo-500/50 transition-all duration-300 hover:scale-105 hover:shadow-indigo-500/20"
         >
           <div class="text-center">
@@ -98,10 +133,10 @@
               Ver cursos →
             </div>
           </div>
-        </router-link>
+        </Link>
 
-        <router-link 
-          to="/progreso" 
+        <Link
+          href="/progreso"
           class="group bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-gray-700/50 hover:border-indigo-500/50 transition-all duration-300 hover:scale-105 hover:shadow-indigo-500/20"
         >
           <div class="text-center">
@@ -118,30 +153,11 @@
               Ver progreso →
             </div>
           </div>
-        </router-link>
+        </Link>
       </div>
     </div>
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 
-const router = useRouter()
-const userData = ref(null)
-
-onMounted(() => {
-  const userDataString = localStorage.getItem('userData')
-  if (userDataString) {
-    userData.value = JSON.parse(userDataString)
-  }
-})
-
-const logout = () => {
-  localStorage.removeItem('token')
-  localStorage.removeItem('userData')
-  router.push('/login')
-}
-</script>
 

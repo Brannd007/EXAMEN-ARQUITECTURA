@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Services\Usuarios\Controllers;
+namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Services\Usuarios\Services\ServicioUsuario;
+use App\Services\UsuarioService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -12,7 +12,7 @@ class UsuarioController extends Controller
 
     protected $usuarioService;
 
-    public function __construct(ServicioUsuario $usuarioService)
+    public function __construct(UsuarioService $usuarioService)
     {
         $this->usuarioService = $usuarioService;
     }
@@ -20,18 +20,18 @@ class UsuarioController extends Controller
 
     public function index()
     {
-        
+
     }
 
-    public function UsuarioCursos(Request $request)
-    {
-        $usuarioId = $request->user()->id;
-        $matriculas = $this->matriculaService->ObtenerMatriculasPorUsuario($usuarioId);
+    // public function UsuarioCursos(Request $request)
+    // {
+    //     $usuarioId = $request->user()->id;
+    //     $matriculas = $this->matriculaService->ObtenerMatriculasPorUsuario($usuarioId);
 
-        return Inertia::render('Usuarios/MisCursos', [
-            'matriculas' => $matriculas,
-        ]);
-    }
+    //     return Inertia::render('Usuarios/MisCursos', [
+    //         'matriculas' => $matriculas,
+    //     ]);
+    // }
 
     /**
      * Show the form for creating a new resource.

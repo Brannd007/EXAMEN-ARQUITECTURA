@@ -1,14 +1,14 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\Services\Cursos\Controllers\CursoController;
-use App\Http\Controllers\Services\Usuarios\Controllers\UsuarioController;
+use App\Http\Controllers\CursoController;
+use App\Http\Controllers\MatriculaController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 //RUTAS PUBLICAS SIN AUTH-----------------------------------------------------
 Route::redirect('/', '/login');
-
 Route::inertia('/login', 'Auth/login')->name('login');
 Route::inertia('/registro', 'Auth/registro')->name('registro');
 
@@ -18,8 +18,10 @@ Route::post('/registro', [AuthController::class, 'Registro'])->name('registro.po
 //---------------------------------------------------------------------------------------
 
 //RUTAS PRIVADAS CON AUTH-----------------------------------------------------------------
-    Route::middleware(['auth:sanctum'])->group(function () {
-        Route::get('/dashboard', function () {return Inertia::render('Dashboard');})->name('Dashboard');
+    Route::middleware(['auth'])->group(function () {
+        Route::get('/dashboard', function () {
+            return Inertia::render('Auth/home');
+        })->name('home');
 
         //Logout
         Route::post('/logout', [AuthController::class, 'Logout'])->name('logout');

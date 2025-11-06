@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Services\Matriculas\Controllers;
+namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Services\Matriculas\Services\ServicioMatricula;
+use App\Services\ServicioMatricula;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 

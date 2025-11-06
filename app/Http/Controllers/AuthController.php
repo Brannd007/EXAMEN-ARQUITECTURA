@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Services\UsuarioService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Inertia\Inertia;
 
 class AuthController extends Controller
 {
@@ -42,13 +44,26 @@ class AuthController extends Controller
             'Password' => 'required|string|min:8',
         ]);
 
-        if (Auth::attempt(['Email' => $credenciales['Email'], 'password' => $credenciales['Password']])) {
-            $request->session()->regenerate();
-
-            return redirect()->route('Dashboard')->with('success', 'Inicio de sesión exitoso');
+        // Obtener usuario por email usando el servicio (Repository)
+        try {
+            $user = $this->usuarioService->ObtenerUsuarioEmail($credenciales['Email']);
+        } catch (\Throwable $e) {
+            return back()->withErrors(['Email' => 'Credenciales inválidas.'])->withInput();
         }
 
-        return back()->withErrors(['Email' => 'Credenciales inválidas.']);
+        // Verificar contraseña (Hash::check contra la columna Password)
+        if ($user && Hash::check($credenciales['Password'], $user->Password)) {
+            Auth::login($user);
+            $request->session()->regenerate();
+
+            if ($request->header('X-Inertia')) {
+                return Inertia::location(route('home'));
+            }
+
+            return redirect()->intended(route('home'));
+        }
+
+        return back()->withErrors(['Email' => 'Credenciales inválidas.'])->withInput();
     }
 
 

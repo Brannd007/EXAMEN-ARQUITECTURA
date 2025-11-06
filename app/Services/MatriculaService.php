@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Services\Matriculas\Services;
+namespace App\Services;
 
-use App\Services\Matriculas\Services\Repositories\Interfaces\MatriculaRepoInterface;
+use App\Interfaces\MatriculaRepoInterface;
 
 class ServicioMatricula
 {

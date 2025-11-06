@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Services\Cursos\Repositories;
+namespace App\Repositories;
 
-use App\Models\Services\Cursos\Models\Curso;
-use App\Services\Cursos\Repositories\Interfaces\CursoRepoInterface;
+use App\interfaces\CursoRepoInterface as InterfacesCursoRepoInterface;
+use App\Models\Curso;
 
-class CursoRepository implements CursoRepoInterface
+class CursoRepository implements InterfacesCursoRepoInterface
 {
     public function ObtenerCursos()
     {

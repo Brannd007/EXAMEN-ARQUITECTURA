@@ -17,8 +17,7 @@ const registerUser = () => {
   form.post('/registro', {
     preserveScroll: true,
     onSuccess: () => {
-      alert('Registro exitoso. Inicia sesión.')
-    //   router.visit('/login')
+      router.visit('/login')
     },
     onError: (errors) => {
       const msgs = Object.values(errors).flat().join(', ')

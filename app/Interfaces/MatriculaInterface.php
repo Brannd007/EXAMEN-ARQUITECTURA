@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Matriculas\Services\Repositories\Interfaces;
+namespace App\Interfaces;
 
 interface MatriculaRepoInterface
 {

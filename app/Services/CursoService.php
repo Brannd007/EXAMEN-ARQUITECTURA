@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Services\Cursos\Services;
+namespace App\Services;
 
-use App\Services\Cursos\Repositories\Interfaces\CursoRepoInterface;
+use App\interfaces\CursoRepoInterface;
 
 class ServicioCurso
 {
