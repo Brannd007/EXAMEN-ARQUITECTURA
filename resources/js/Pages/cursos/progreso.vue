@@ -4,21 +4,21 @@
     <nav class="bg-gray-800/80 backdrop-blur-md border-b border-gray-700/50 shadow-lg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
-          <router-link to="/home" class="flex items-center space-x-2">
+          <Link href="/home" class="flex items-center space-x-2">
             <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
               <span class="text-white font-bold text-lg">L</span>
             </div>
             <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
               LEARNIT
             </h1>
-          </router-link>
+          </Link>
           <div class="flex items-center space-x-2">
-            <router-link 
-              to="/mis-cursos" 
+            <Link 
+              href="/mis-cursos" 
               class="text-gray-300 hover:text-white hover:bg-gray-700/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               ← Volver
-            </router-link>
+            </Link>
           </div>
         </div>
       </div>
@@ -116,10 +116,9 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { Link } from '@inertiajs/vue3'
 import axios from 'axios'
 
-const route = useRoute()
 const curso = ref({})
 const progreso = ref(0)
 const modulos = ref([])
@@ -132,7 +131,9 @@ const modulosCompletados = computed(() => {
 
 onMounted(async () => {
   try {
-    const cursoId = route.query.curso
+    // Obtener cursoId de la URL query string
+    const urlParams = new URLSearchParams(window.location.search)
+    const cursoId = urlParams.get('curso')
     const token = localStorage.getItem('token')
 
     if (cursoId) {

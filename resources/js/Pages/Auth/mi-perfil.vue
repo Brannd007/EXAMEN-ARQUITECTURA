@@ -4,16 +4,16 @@
     <nav class="bg-gray-800/50 backdrop-blur-sm border-b border-gray-700">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
-          <router-link to="/home" class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+          <Link href="/home" class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
             LEARNIT
-          </router-link>
+          </Link>
           <div class="flex space-x-4">
-            <router-link to="/home" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
+            <Link href="/home" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
               Inicio
-            </router-link>
-            <router-link to="/catalogo" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
+            </Link>
+            <Link href="/catalogo" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
               Catálogo
-            </router-link>
+            </Link>
           </div>
         </div>
       </div>
@@ -93,13 +93,12 @@
           </div>
 
           <div class="flex items-center justify-between space-x-4 pt-4">
-            <button
-              type="button"
-              @click="$router.push('/home')"
-              class="flex-1 py-2.5 px-4 border border-gray-600 rounded-lg shadow-sm text-sm font-medium text-gray-300 hover:bg-gray-700/50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+            <Link
+              href="/home"
+              class="flex-1 py-2.5 px-4 border border-gray-600 rounded-lg shadow-sm text-sm font-medium text-gray-300 hover:bg-gray-700/50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 text-center"
             >
               Cancelar
-            </button>
+            </Link>
             <button
               type="submit"
               :disabled="isSaving"
@@ -116,10 +115,9 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { Link, router } from '@inertiajs/vue3'
 import axios from 'axios'
 
-const router = useRouter()
 const userData = ref(null)
 const isSaving = ref(false)
 const formData = ref({
@@ -180,7 +178,7 @@ const updateProfile = async () => {
       userData.value = updatedUserData
       
       alert('Perfil actualizado exitosamente')
-      router.push('/home')
+      router.visit('/home')
     } else {
       throw new Error(response.data.message || 'Error al actualizar el perfil')
     }
@@ -196,7 +194,7 @@ const updateProfile = async () => {
       localStorage.setItem('userData', JSON.stringify(updatedUserData))
       userData.value = updatedUserData
       alert('Perfil actualizado (modo desarrollo)')
-      router.push('/home')
+      router.visit('/home')
     } else {
       alert('No se pudo actualizar el perfil. Intenta nuevamente.')
     }

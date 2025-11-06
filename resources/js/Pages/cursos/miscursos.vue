@@ -4,33 +4,33 @@
     <nav class="bg-gray-800/80 backdrop-blur-md border-b border-gray-700/50 shadow-lg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
-          <router-link to="/home" class="flex items-center space-x-2">
+          <Link href="/home" class="flex items-center space-x-2">
             <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
               <span class="text-white font-bold text-lg">L</span>
             </div>
             <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
               LEARNIT
             </h1>
-          </router-link>
+          </Link>
           <div class="flex items-center space-x-2">
-            <router-link 
-              to="/home" 
+            <Link 
+              href="/home" 
               class="text-gray-300 hover:text-white hover:bg-gray-700/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               Inicio
-            </router-link>
-            <router-link 
-              to="/catalogo" 
+            </Link>
+            <Link 
+              href="/catalogo" 
               class="text-gray-300 hover:text-white hover:bg-gray-700/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               Catálogo
-            </router-link>
-            <router-link 
-              to="/mi-perfil" 
+            </Link>
+            <Link 
+              href="/mi-perfil" 
               class="text-gray-300 hover:text-white hover:bg-gray-700/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               Mi Perfil
-            </router-link>
+            </Link>
           </div>
         </div>
       </div>
@@ -54,12 +54,12 @@
       <div v-else-if="cursos.length === 0" class="text-center py-20">
         <div class="text-6xl mb-4">📚</div>
         <p class="text-gray-400 text-xl mb-4">No tienes cursos inscritos aún</p>
-        <router-link
-          to="/catalogo"
+        <Link
+          href="/catalogo"
           class="inline-block px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-xl shadow-lg text-sm font-medium text-white transition-all duration-200 transform hover:scale-105"
         >
           Explorar Catálogo
-        </router-link>
+        </Link>
       </div>
 
       <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -93,12 +93,12 @@
             </div>
           </div>
 
-          <router-link
-            :to="`/progreso?curso=${curso.id}`"
+          <Link
+            :href="`/progreso?curso=${curso.id}`"
             class="block w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-xl shadow-lg text-sm font-medium text-white text-center transition-all duration-200 transform hover:scale-105"
           >
             Ver Progreso →
-          </router-link>
+          </Link>
         </div>
       </div>
     </div>
@@ -107,6 +107,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { Link } from '@inertiajs/vue3'
 import axios from 'axios'
 
 const cursos = ref([])

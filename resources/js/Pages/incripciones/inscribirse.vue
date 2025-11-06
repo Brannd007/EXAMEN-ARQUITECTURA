@@ -4,21 +4,21 @@
     <nav class="bg-gray-800/80 backdrop-blur-md border-b border-gray-700/50 shadow-lg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
-          <router-link to="/home" class="flex items-center space-x-2">
+          <Link href="/home" class="flex items-center space-x-2">
             <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
               <span class="text-white font-bold text-lg">L</span>
             </div>
             <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
               LEARNIT
             </h1>
-          </router-link>
+          </Link>
           <div class="flex items-center space-x-2">
-            <router-link 
-              to="/catalogo" 
+            <Link 
+              href="/catalogo" 
               class="text-gray-300 hover:text-white hover:bg-gray-700/50 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
             >
               ← Volver
-            </router-link>
+            </Link>
           </div>
         </div>
       </div>
@@ -71,13 +71,12 @@
           </div>
 
           <div class="flex items-center justify-between space-x-4 pt-6">
-            <button
-              type="button"
-              @click="$router.push('/catalogo')"
-              class="flex-1 py-3 px-6 border border-gray-600 rounded-xl shadow-sm text-sm font-medium text-gray-300 hover:bg-gray-700/50 hover:border-gray-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+            <Link
+              href="/catalogo"
+              class="flex-1 py-3 px-6 border border-gray-600 rounded-xl shadow-sm text-sm font-medium text-gray-300 hover:bg-gray-700/50 hover:border-gray-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center"
             >
               Cancelar
-            </button>
+            </Link>
             <button
               type="submit"
               :disabled="isSaving"
@@ -94,11 +93,9 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { Link, router } from '@inertiajs/vue3'
 import axios from 'axios'
 
-const router = useRouter()
-const route = useRoute()
 const curso = ref({})
 const comentario = ref('')
 const isLoading = ref(true)
@@ -106,7 +103,9 @@ const isSaving = ref(false)
 
 onMounted(async () => {
   try {
-    const cursoId = route.query.id
+    // Obtener cursoId de la URL query string
+    const urlParams = new URLSearchParams(window.location.search)
+    const cursoId = urlParams.get('id')
     if (cursoId) {
       const token = localStorage.getItem('token')
       const response = await axios.get(`https://newsproject-production-cebc.up.railway.app/api/cursos/${cursoId}`, {
@@ -118,7 +117,8 @@ onMounted(async () => {
     }
   } catch (error) {
     console.error('Error al cargar curso:', error)
-    curso.value = { nombre: 'Curso', id: route.query.id }
+    const urlParams = new URLSearchParams(window.location.search)
+    curso.value = { nombre: 'Curso', id: urlParams.get('id') }
   } finally {
     isLoading.value = false
   }
@@ -131,10 +131,13 @@ const inscribirse = async () => {
     const userDataString = localStorage.getItem('userData')
     const userData = userDataString ? JSON.parse(userDataString) : {}
 
+    const urlParams = new URLSearchParams(window.location.search)
+    const cursoId = urlParams.get('id') || curso.value.id
+
     const response = await axios.post(
       'https://newsproject-production-cebc.up.railway.app/api/inscripciones',
       {
-        curso_id: curso.value.id || route.query.id,
+        curso_id: cursoId,
         usuario_id: userData.id_usuario,
         comentario: comentario.value
       },
@@ -148,7 +151,7 @@ const inscribirse = async () => {
 
     if (response.data.success) {
       alert('Inscripción exitosa')
-      router.push('/mis-cursos')
+      router.visit('/mis-cursos')
     } else {
       throw new Error(response.data.message || 'Error al inscribirse')
     }
