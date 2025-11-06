@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Cursos\Repositories\Interfaces;
+namespace App\interfaces;
 
 interface CursoRepoInterface
 {

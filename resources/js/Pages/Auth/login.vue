@@ -1,31 +1,28 @@
 <script setup>
 import { ref } from 'vue'
-import { Link, router } from '@inertiajs/vue3'
+import { Link, router, useForm } from '@inertiajs/vue3'
 
-const email = ref('')
-const password = ref('')
+const showPassword = ref(false)
 const isLoading = ref(false)
-const showPassword = ref(false) // <- estado del ojo
 
+const form = useForm({
+  Email: '',
+  Password: ''
+})
 
 const loginUser = () => {
   isLoading.value = true
-  router.post('/login', {
-    Email: email.value,
-    Password: password.value
-  }, {
+  form.post('/login', {
+    preserveScroll: false,
     onSuccess: (page) => {
-      // si el backend devuelve token/user en props
+      // si el backend devuelve token/user en props, guardarlos
       const token = page.props?.token
       const user = page.props?.user
       if (token) {
         localStorage.setItem('token', token)
         localStorage.setItem('userData', JSON.stringify(user || {}))
-        router.visit('/home')
-      } else {
-        // si el backend redirige con sesión normal, navegar al dashboard
-        router.visit('/dashboard')
       }
+      // no forzar router.visit; Inertia seguirá la redirección enviada por el servidor
     },
     onError: (errors) => {
       const msgs = errors ? Object.values(errors).flat().join(', ') : 'Credenciales inválidas.'
@@ -55,7 +52,7 @@ const loginUser = () => {
         <div>
           <label for="email" class="text-center block text-sm font-medium text-gray-300 mb-4">Correo electrónico</label>
           <input
-            v-model="email"
+            v-model="form.Email"
             type="email"
             id="email"
             placeholder="Ingrese su email...."
@@ -68,7 +65,7 @@ const loginUser = () => {
           <label for="password" class="text-center block text-sm font-medium text-gray-300 mb-4">Contraseña</label>
           <div class="relative">
             <input
-              v-model="password"
+              v-model="form.Password"
               :type="showPassword ? 'text' : 'password'"
               id="password"
               placeholder="Ingrese su contraseña..."

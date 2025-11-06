@@ -20,7 +20,7 @@ class UsuarioRepository implements UsuarioInterface
 
     public function ObtenerUsuario($id)
     {
-        return Usuario::where('id', $id)->findOrFail();
+        return Usuario::findOrFail($id);
     }
 
     public function ObtenerInstructor($id)
@@ -30,7 +30,7 @@ class UsuarioRepository implements UsuarioInterface
 
     public function ObtenerEmail($email)
     {
-        return Usuario::where('Email', $email)->findOrFail();
+        return Usuario::where('Email', $email)->firstOrFail();
     }
 
 

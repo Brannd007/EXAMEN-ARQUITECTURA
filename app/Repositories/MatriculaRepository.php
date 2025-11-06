@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services\Matriculas\Repositories;
+namespace App\Repositories;
 
-use App\Models\Services\Matriculas\Models\Matricula;
-use App\Services\Matriculas\Services\Repositories\Interfaces\MatriculaRepoInterface;
+use App\Interfaces\MatriculaRepoInterface;
+use App\Models\Matricula;
 
 class MatriculaRepository implements MatriculaRepoInterface
 {
